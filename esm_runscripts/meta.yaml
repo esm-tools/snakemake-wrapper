@@ -193,4 +193,4 @@ notes: |
   - Check that finished_config.yaml is up to date
   - Verify SLURM configuration in runscript
 
-url: https://github.com/pgierz/snakemake-wrapper-esm-master
+url: https://github.com/esm-tools/snakemake-wrapper

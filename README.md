@@ -1,14 +1,25 @@
 # Snakemake Wrappers for ESM-Tools
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![esm-tools](https://img.shields.io/badge/esm--tools-v6.59.2-blue)](https://github.com/esm-tools/esm_tools)
+
 [Snakemake](https://snakemake.readthedocs.io) wrappers for managing Earth System Models using [esm-tools](https://github.com/esm-tools/esm_tools). This repository provides two complementary wrappers:
 
 1. **esm_master**: Model installation (download, configure, compile)
 2. **esm_runscripts**: Model execution (prepare, run, tidy, post-process)
 
+## Version
+
+**Current Release**: v6.59.2-1.0.0
+- **esm-tools compatibility**: v6.59.2
+- **Wrapper version**: 1.0.0
+
+This project uses compound versioning: `v<esm-tools-version>-<wrapper-version>`
+
 ## Quick Links
 
-- [esm_master Documentation](esm_master/) - Model installation wrapper
-- [esm_runscripts Documentation](esm_runscripts/) - Model execution wrapper
+- [esm_master Documentation](esm_master/README.md) - Model installation wrapper
+- [esm_runscripts Documentation](esm_runscripts/README.md) - Model execution wrapper
 - [esm-tools GitHub](https://github.com/esm-tools/esm_tools)
 - [esm-tools Documentation](https://esm-tools.readthedocs.io)
 
@@ -55,7 +66,8 @@ rule install_model:
     params:
         model="awicm",
         version="3.0"
-    wrapper: "file://esm_master"
+    wrapper:
+        "https://github.com/esm-tools/snakemake-wrapper/raw/v6.59.2-1.0.0/esm_master"
 
 # 2. Run the simulation (esm_runscripts)
 rule run_simulation:
@@ -67,7 +79,8 @@ rule run_simulation:
         expid="exp001"
     resources:
         **get_resources("awicm.yaml", "compute", expid="exp001")
-    wrapper: "file://esm_runscripts"
+    wrapper:
+        "https://github.com/esm-tools/snakemake-wrapper/raw/v6.59.2-1.0.0/esm_runscripts"
 ```
 
 ---
@@ -87,7 +100,7 @@ rule install_model:
     log:
         "logs/esm_master/awicm-3.0-install.log"
     wrapper:
-        "https://github.com/pgierz/snakemake-wrapper-esm-master/raw/main/esm_master_install"
+        "https://github.com/esm-tools/snakemake-wrapper/raw/v6.59.2-1.0.0/esm_master"
 ```
 
 ### Download Only (get)
@@ -103,7 +116,7 @@ rule download_model:
     log:
         "logs/esm_master/fesom-2.0-get.log"
     wrapper:
-        "https://github.com/pgierz/snakemake-wrapper-esm-master/raw/main/esm_master_install"
+        "https://github.com/esm-tools/snakemake-wrapper/raw/v6.59.2-1.0.0/esm_master"
 ```
 
 ### Configure Model (conf)
@@ -119,7 +132,7 @@ rule configure_model:
     log:
         "logs/esm_master/echam-6.3-conf.log"
     wrapper:
-        "https://github.com/pgierz/snakemake-wrapper-esm-master/raw/main/esm_master_install"
+        "https://github.com/esm-tools/snakemake-wrapper/raw/v6.59.2-1.0.0/esm_master"
 ```
 
 ### Compile Model (comp)
@@ -135,7 +148,7 @@ rule compile_model:
     log:
         "logs/esm_master/echam-6.3-comp.log"
     wrapper:
-        "https://github.com/pgierz/snakemake-wrapper-esm-master/raw/main/esm_master_install"
+        "https://github.com/esm-tools/snakemake-wrapper/raw/v6.59.2-1.0.0/esm_master"
 ```
 
 ### Recompile Model (recomp)
@@ -151,7 +164,7 @@ rule recompile_model:
     log:
         "logs/esm_master/awicm-3.0-recomp.log"
     wrapper:
-        "https://github.com/pgierz/snakemake-wrapper-esm-master/raw/main/esm_master_install"
+        "https://github.com/esm-tools/snakemake-wrapper/raw/v6.59.2-1.0.0/esm_master"
 ```
 
 ### Clean Build Artifacts (clean)
@@ -167,7 +180,7 @@ rule clean_model:
     log:
         "logs/esm_master/fesom-2.0-clean.log"
     wrapper:
-        "https://github.com/pgierz/snakemake-wrapper-esm-master/raw/main/esm_master_install"
+        "https://github.com/esm-tools/snakemake-wrapper/raw/v6.59.2-1.0.0/esm_master"
 ```
 
 ### With Additional Options
@@ -184,7 +197,7 @@ rule install_model_verbose:
     log:
         "logs/esm_master/tux-1.0-install.log"
     wrapper:
-        "https://github.com/pgierz/snakemake-wrapper-esm-master/raw/main/esm_master_install"
+        "https://github.com/esm-tools/snakemake-wrapper/raw/v6.59.2-1.0.0/esm_master"
 ```
 
 ### Testing Locally
@@ -201,7 +214,7 @@ rule install_test_model:
     log:
         "logs/esm_master/tux-1.0.log"
     wrapper:
-        "file:///path/to/snakemake-wrapper-esm-master"
+        "file:///path/to/snakemake-wrapper/esm_master"
 ```
 
 Then run:
@@ -400,7 +413,7 @@ rule install_model:
     log:
         "logs/esm_master/{model}-{version}-install.log"
     wrapper:
-        "https://github.com/pgierz/snakemake-wrapper-esm-master/raw/main/esm_master_install"
+        "https://github.com/esm-tools/snakemake-wrapper/raw/v6.59.2-1.0.0/esm_master"
 
 # Multi-stage installation with separate steps
 rule download_model:
@@ -413,7 +426,7 @@ rule download_model:
     log:
         "logs/esm_master/{model}-{version}-get.log"
     wrapper:
-        "https://github.com/pgierz/snakemake-wrapper-esm-master/raw/main/esm_master_install"
+        "https://github.com/esm-tools/snakemake-wrapper/raw/v6.59.2-1.0.0/esm_master"
 
 rule configure_model:
     input:
@@ -427,7 +440,7 @@ rule configure_model:
     log:
         "logs/esm_master/{model}-{version}-conf.log"
     wrapper:
-        "https://github.com/pgierz/snakemake-wrapper-esm-master/raw/main/esm_master_install"
+        "https://github.com/esm-tools/snakemake-wrapper/raw/v6.59.2-1.0.0/esm_master"
 
 rule compile_model:
     input:
@@ -441,7 +454,7 @@ rule compile_model:
     log:
         "logs/esm_master/{model}-{version}-comp.log"
     wrapper:
-        "https://github.com/pgierz/snakemake-wrapper-esm-master/raw/main/esm_master_install"
+        "https://github.com/esm-tools/snakemake-wrapper/raw/v6.59.2-1.0.0/esm_master"
 ```
 
 ## Notes

@@ -2,6 +2,12 @@
 
 Snakemake wrapper for `esm_runscripts` - the execution engine for Earth System Model (ESM) simulations. This wrapper enables Snakemake-based orchestration of ESM simulation workflows by intercepting batch submissions and executing within Snakemake's resource management framework.
 
+## Version Compatibility
+
+- **Wrapper Version**: 1.0.0
+- **esm-tools**: v6.59.2
+- **Usage URL**: `https://github.com/esm-tools/snakemake-wrapper/raw/v6.59.2-1.0.0/esm_runscripts`
+
 ## Overview
 
 `esm_runscripts` is the core execution component of [esm-tools](https://github.com/esm-tools/esm_tools) that manages the complete lifecycle of ESM simulations. While `esm_master` handles model installation (downloading, configuring, compiling), `esm_runscripts` handles model execution (preparing, running, tidying).
@@ -95,7 +101,8 @@ rule prepcompute:
     resources:
         **get_resources("awicm.yaml", "prepcompute", expid="exp001")
     log: "logs/exp001_prepcompute.log"
-    wrapper: "file://esm_runscripts"
+    wrapper:
+        "https://github.com/esm-tools/snakemake-wrapper/raw/v6.59.2-1.0.0/esm_runscripts"
 
 rule compute:
     input: "results/exp001_prep.done"
@@ -107,7 +114,8 @@ rule compute:
     resources:
         **get_resources("awicm.yaml", "compute", expid="exp001")
     log: "logs/exp001_compute.log"
-    wrapper: "file://esm_runscripts"
+    wrapper:
+        "https://github.com/esm-tools/snakemake-wrapper/raw/v6.59.2-1.0.0/esm_runscripts"
 
 rule tidy:
     input: "results/exp001_compute.done"
@@ -119,7 +127,8 @@ rule tidy:
     resources:
         **get_resources("awicm.yaml", "tidy", expid="exp001")
     log: "logs/exp001_tidy.log"
-    wrapper: "file://esm_runscripts"
+    wrapper:
+        "https://github.com/esm-tools/snakemake-wrapper/raw/v6.59.2-1.0.0/esm_runscripts"
 ```
 
 ### With Configuration Override
@@ -138,7 +147,8 @@ rule compute_modified:
             expid="exp002",
             modify_config="custom_settings.yaml"
         )
-    wrapper: "file://esm_runscripts"
+    wrapper:
+        "https://github.com/esm-tools/snakemake-wrapper/raw/v6.59.2-1.0.0/esm_runscripts"
 ```
 
 ### Reusing Configuration
@@ -154,7 +164,8 @@ rule rerun_compute:
         reuse_config=True  # Skip config regeneration
     resources:
         **get_resources("awicm.yaml", "compute", expid="exp001")
-    wrapper: "file://esm_runscripts"
+    wrapper:
+        "https://github.com/esm-tools/snakemake-wrapper/raw/v6.59.2-1.0.0/esm_runscripts"
 ```
 
 ### With Custom Start Date
@@ -168,7 +179,8 @@ rule restart_from_date:
         current_date="2000-01-01"  # Override start date
     resources:
         **get_resources("awicm.yaml", "compute", expid="exp003")
-    wrapper: "file://esm_runscripts"
+    wrapper:
+        "https://github.com/esm-tools/snakemake-wrapper/raw/v6.59.2-1.0.0/esm_runscripts"
 ```
 
 ## Parameters
@@ -348,7 +360,8 @@ rule compute_experiment:
             "compute",
             expid=wildcards.expid
         )
-    wrapper: "file://esm_runscripts"
+    wrapper:
+        "https://github.com/esm-tools/snakemake-wrapper/raw/v6.59.2-1.0.0/esm_runscripts"
 ```
 
 ### Conditional Phases
@@ -481,6 +494,6 @@ If you use this wrapper in your research, please cite:
   title = {Snakemake Wrapper for esm\_runscripts},
   author = {Gierz, Paul},
   year = {2025},
-  url = {https://github.com/pgierz/snakemake-wrapper-esm-master}
+  url = {https://github.com/esm-tools/snakemake-wrapper}
 }
 ```
